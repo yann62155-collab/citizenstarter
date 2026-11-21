@@ -1,0 +1,37 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.78'
+}
+
+version = mod_version
+group = 'fr.citizen.starter'
+base { archivesName = 'citizenstarter' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    // Version imposée : net.neoforged:neoforge:21.1.215
+    version = project.neo_version
+    runs {
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+    mods {
+        citizenstarter { sourceSet sourceSets.main }
+    }
+}
+
+dependencies {
+    // Citizen Economy : seulement pour compiler (le vrai mod est déjà sur le serveur).
+    // Le .jar est fabriqué depuis le dépôt citizeneconomy (voir le workflow GitHub) dans libs/.
+    compileOnly fileTree(dir: 'libs', include: ['citizeneconomy*.jar'])
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+processResources {
+    inputs.property 'mod_version', mod_version
+    filesMatching('META-INF/neoforge.mods.toml') { expand mod_version: mod_version }
+}

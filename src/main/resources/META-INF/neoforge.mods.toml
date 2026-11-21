@@ -1,0 +1,38 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="citizenstarter"
+version="${mod_version}"
+displayName="Citizen Starter"
+authors="Citizen"
+description='''Kit de bienvenue du royaume : des que le citoyen est recense (Citizen Economy), il recoit 500 PO sur son compte en banque, 5 lettres et 5 beuglantes (Hibou Postal).'''
+
+[[dependencies.citizenstarter]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.215,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.citizenstarter]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1]"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.citizenstarter]]
+    modId="citizeneconomy"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.citizenstarter]]
+    modId="hiboupostal"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
