@@ -91,10 +91,10 @@ public final class StarterService {
                             data.markGiven(id);
                             boolean paid = outcome == EconomyLink.Outcome.GRANTED && amount > 0;
                             if (online != null) welcome(online, paid ? amount : 0, got);
-                            CitizenStarter.LOGGER.info("Citizen Starter : kit donné à {} ({} PO{})", player.getGameProfile().getName(),
+                            CitizenStarter.LOGGER.info("Citizen Starter : kit donné à {} ({} écus{})", player.getGameProfile().getName(),
                                     paid ? amount : 0, got.isEmpty() ? "" : ", " + String.join(", ", got));
                             if (report != null) report.accept(Component.literal("Kit donné à " + player.getGameProfile().getName()
-                                    + (paid ? " (" + amount + " PO)" : " (argent déjà versé auparavant)") + ".").withStyle(ChatFormatting.GREEN));
+                                    + (paid ? " (" + fr.citizen.starter.Monnaie.ecus(amount) + ")" : " (argent déjà versé auparavant)") + ".").withStyle(ChatFormatting.GREEN));
                         }
                     }
                 }));
@@ -136,7 +136,7 @@ public final class StarterService {
         p.sendSystemMessage(msg);
         p.sendSystemMessage(Component.literal("Votre recensement est scellé. La couronne vous offre de quoi débuter :").withStyle(ChatFormatting.YELLOW));
         if (amount > 0)
-            p.sendSystemMessage(Component.literal("  • " + amount + " PO déposées sur votre compte en banque").withStyle(ChatFormatting.WHITE));
+            p.sendSystemMessage(Component.literal("  • " + fr.citizen.starter.Monnaie.ecus(amount) + " déposés sur votre compte en banque").withStyle(ChatFormatting.WHITE));
         for (String s : items)
             p.sendSystemMessage(Component.literal("  • " + s).withStyle(ChatFormatting.WHITE));
         if (!items.isEmpty())

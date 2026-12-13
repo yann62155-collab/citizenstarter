@@ -16,7 +16,7 @@ import org.slf4j.Logger;
 /**
  * Citizen Starter : kit de bienvenue du royaume.
  * Des qu'un joueur est recense (fiche validee dans Citizen Economy), il recoit une seule fois :
- * 500 PO sur son compte en banque, 5 lettres vierges et 5 beuglantes vierges (Hibou Postal).
+ * 500 écus sur son compte en banque, 5 lettres vierges et 5 beuglantes vierges (Hibou Postal).
  * Tout est reglable dans config/citizenstarter-server.toml (dossier serverconfig du monde).
  */
 @Mod(CitizenStarter.MODID)

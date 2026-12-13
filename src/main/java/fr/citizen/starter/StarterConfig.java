@@ -19,7 +19,7 @@ public final class StarterConfig {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.push("kit");
         ENABLED = b.comment("Active le kit de bienvenue.").define("actif", true);
-        MONEY = b.comment("PO versées sur le compte en banque du joueur une fois recensé (0 = aucune).")
+        MONEY = b.comment("Écus versés sur le compte en banque du joueur une fois recensé (0 = aucune).")
                 .defineInRange("po", 500L, 0L, 1_000_000_000L);
         SOURCE = b.comment("D'où vient l'argent : CREATION = argent neuf créé par le royaume,",
                         "TRESORERIE = prélevé dans la trésorerie royale (si elle est vide, le kit attend).")
