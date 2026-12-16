@@ -1,9 +1,9 @@
-name: Build Citizen Starter
+name: Build CitizenNuit
 on:
   push:
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,27 +16,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
-      # Citizen Economy n'est utilisé que pour compiler : on le fabrique depuis son dépôt.
-      - name: Récupérer Citizen Economy
-        uses: actions/checkout@v4
-        with:
-          repository: yann62155-collab/citizeneconomy
-          path: deps/citizeneconomy
-      - name: Compiler Citizen Economy (pour la compilation seulement)
-        run: |
-          cd deps/citizeneconomy
-          chmod +x gradlew
-          ./gradlew jar --no-daemon
-          mkdir -p ../../libs
-          cp build/libs/citizeneconomy-*.jar ../../libs/
-      - run: gradle build --no-daemon
+      - name: Build mod
+        run: gradle build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: citizenstarter
-          path: build/libs/citizenstarter-*.jar
-      - uses: softprops/action-gh-release@v2
-        if: github.ref == 'refs/heads/main'
-        with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: Citizen Starter v1.0.${{ github.run_number }}
-          files: build/libs/citizenstarter-*.jar
+          name: citizennuit
+          path: build/libs/citizennuit-*.jar

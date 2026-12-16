@@ -4,13 +4,12 @@ plugins {
 }
 
 version = mod_version
-group = 'fr.citizen.starter'
-base { archivesName = 'citizenstarter' }
+group = 'fr.citizen.nuit'
+base { archivesName = 'citizennuit' }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 neoForge {
-    // Version imposée : net.neoforged:neoforge:21.1.215
     version = project.neo_version
     runs {
         server {
@@ -19,14 +18,13 @@ neoForge {
         }
     }
     mods {
-        citizenstarter { sourceSet sourceSets.main }
+        citizennuit { sourceSet sourceSets.main }
     }
 }
 
 dependencies {
-    // Citizen Economy : seulement pour compiler (le vrai mod est déjà sur le serveur).
-    // Le .jar est fabriqué depuis le dépôt citizeneconomy (voir le workflow GitHub) dans libs/.
-    compileOnly fileTree(dir: 'libs', include: ['citizeneconomy*.jar'])
+    // Serene Seasons est détecté à l'exécution par réflexion :
+    // le mod reste chargeable sans lui, mais /citizennuit stade exige Serene Seasons.
 }
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
