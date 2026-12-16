@@ -26,6 +26,6 @@ description='''Événement hivernal : nuit permanente, hiver Serene Seasons et r
 [[dependencies.citizennuit]]
     modId="sereneseasons"
     type="required"
-    versionRange="[10.1.0.8,)"
+    versionRange="[10.1.0.3,)"
     ordering="AFTER"
     side="SERVER"
