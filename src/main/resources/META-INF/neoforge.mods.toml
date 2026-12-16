@@ -1,0 +1,31 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="citizennuit"
+version="${mod_version}"
+displayName="Citizen Nuit"
+authors="Citizen"
+description='''Événement hivernal : nuit permanente, hiver Serene Seasons et raréfaction progressive des animaux par stades administrables.'''
+
+[[dependencies.citizennuit]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.215,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.citizennuit]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1]"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.citizennuit]]
+    modId="sereneseasons"
+    type="required"
+    versionRange="[10.1.0.8,)"
+    ordering="AFTER"
+    side="SERVER"
